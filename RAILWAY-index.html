@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ocean Professional - Recruitment System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 1200px;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            padding: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 20px;
+            }
+        }
+
+        .form-section, .info-section {
+            display: none;
+        }
+
+        .form-section.active, .info-section.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .tab-button {
+            background: none;
+            border: none;
+            padding: 15px 20px;
+            cursor: pointer;
+            font-size: 1em;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            width: auto;
+        }
+
+        .tab-button.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .info-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .message.success {
+            background: #4caf50;
+            color: white;
+            display: block;
+        }
+
+        .message.error {
+            background: #f44336;
+            color: white;
+            display: block;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .stat-box .number {
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .applicant-card {
+            background: #f9f9f9;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-top: 10px;
+        }
+
+        .demo-box {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Ocean Professional</h1>
+            <p>AI-Powered Recruitment System</p>
+        </div>
+
+        <div class="content">
+            <!-- Left: Forms -->
+            <div>
+                <div class="tabs">
+                    <button class="tab-button active" onclick="switchTab('login')">Login</button>
+                    <button class="tab-button" onclick="switchTab('signup')">Sign Up</button>
+                    <button class="tab-button" onclick="switchTab('apply')">Apply</button>
+                </div>
+
+                <!-- Login Form -->
+                <div id="login" class="form-section active">
+                    <h2>Login</h2>
+                    <div id="loginMsg" class="message"></div>
+                    
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="loginEmail" placeholder="your@email.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPass" placeholder="••••••••">
+                    </div>
+                    
+                    <button onclick="doLogin()">Login</button>
+                    
+                    <div class="demo-box">
+                        <strong>Demo Account:</strong><br>
+                        Email: admin@oceanprofessional.com<br>
+                        Password: Admin@123456
+                    </div>
+                </div>
+
+                <!-- Signup Form -->
+                <div id="signup" class="form-section">
+                    <h2>Create Account</h2>
+                    <div id="signupMsg" class="message"></div>
+                    
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="signupName" placeholder="John Doe">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="signupEmail" placeholder="your@email.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="signupPass" placeholder="••••••••">
+                    </div>
+                    
+                    <button onclick="doSignup()">Create Account</button>
+                </div>
+
+                <!-- Apply Form -->
+                <div id="apply" class="form-section">
+                    <h2>Submit Application</h2>
+                    <div id="applyMsg" class="message"></div>
+                    
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" id="firstName" placeholder="John">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text" id="lastName" placeholder="Doe">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="appEmail" placeholder="john@example.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" id="phone" placeholder="+2348012345678">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Nationality</label>
+                        <input type="text" id="nationality" placeholder="Nigerian">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Job Position</label>
+                        <select id="jobPos">
+                            <option>Select Position</option>
+                            <option>NDT Inspector</option>
+                            <option>Offshore Technician</option>
+                            <option>Rigger</option>
+                            <option>Welder</option>
+                            <option>Safety Officer</option>
+                            <option>Marine Engineer</option>
+                            <option>Crane Operator</option>
+                        </select>
+                    </div>
+                    
+                    <button onclick="doApply()">Submit Application</button>
+                </div>
+            </div>
+
+            <!-- Right: Dashboard -->
+            <div>
+                <div id="dashboard" class="info-section active">
+                    <h2>Dashboard</h2>
+                    
+                    <div class="stats">
+                        <div class="stat-box">
+                            <div class="number" id="totalAppsNum">0</div>
+                            <div>Total Applications</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="number" id="newAppsNum">0</div>
+                            <div>New</div>
+                        </div>
+                    </div>
+
+                    <h3>Recent Applications</h3>
+                    <div id="appsList">
+                        <p style="color: #999; text-align: center;">No applications yet</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = "/api/v1";
+
+        function switchTab(tab) {
+            document.querySelectorAll('.form-section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-button').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById(tab).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function showMessage(id, msg, type) {
+            const el = document.getElementById(id);
+            el.textContent = msg;
+            el.className = `message ${type}`;
+            setTimeout(() => el.className = 'message', 3000);
+        }
+
+        async function doLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPass').value;
+            
+            if (!email || !password) {
+                showMessage('loginMsg', 'Please fill all fields', 'error');
+                return;
+            }
+
+            try {
+                const res = await fetch('/auth/login', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({email, password})
+                });
+                const data = await res.json();
+                
+                if (res.ok) {
+                    showMessage('loginMsg', 'Login successful!', 'success');
+                    loadApplications();
+                } else {
+                    showMessage('loginMsg', 'Invalid email or password', 'error');
+                }
+            } catch (e) {
+                showMessage('loginMsg', 'Connection error', 'error');
+            }
+        }
+
+        async function doSignup() {
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPass').value;
+            
+            if (!name || !email || !password) {
+                showMessage('signupMsg', 'Please fill all fields', 'error');
+                return;
+            }
+
+            try {
+                const res = await fetch('/auth/signup', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({email, password, name})
+                });
+                const data = await res.json();
+                
+                if (res.ok) {
+                    showMessage('signupMsg', 'Account created! Please login', 'success');
+                    setTimeout(() => switchTab('login'), 1500);
+                } else {
+                    showMessage('signupMsg', data.message || 'Signup failed', 'error');
+                }
+            } catch (e) {
+                showMessage('signupMsg', 'Connection error', 'error');
+            }
+        }
+
+        async function doApply() {
+            const first_name = document.getElementById('firstName').value;
+            const last_name = document.getElementById('lastName').value;
+            const email = document.getElementById('appEmail').value;
+            const phone_number = document.getElementById('phone').value;
+            const nationality = document.getElementById('nationality').value;
+            const job_position = document.getElementById('jobPos').value;
+            
+            if (!first_name || !last_name || !email || !phone_number || !nationality || job_position === 'Select Position') {
+                showMessage('applyMsg', 'Please fill all fields', 'error');
+                return;
+            }
+
+            try {
+                const res = await fetch(API_URL + '/applicants', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({email, first_name, last_name, phone_number, nationality, job_position})
+                });
+                const data = await res.json();
+                
+                if (res.ok) {
+                    showMessage('applyMsg', 'Application submitted!', 'success');
+                    document.getElementById('firstName').value = '';
+                    document.getElementById('lastName').value = '';
+                    document.getElementById('appEmail').value = '';
+                    document.getElementById('phone').value = '';
+                    document.getElementById('nationality').value = '';
+                    document.getElementById('jobPos').value = 'Select Position';
+                    loadApplications();
+                } else {
+                    showMessage('applyMsg', data.message || 'Submission failed', 'error');
+                }
+            } catch (e) {
+                showMessage('applyMsg', 'Connection error', 'error');
+            }
+        }
+
+        async function loadApplications() {
+            try {
+                const res = await fetch(API_URL + '/applicants');
+                const data = await res.json();
+                
+                if (data.applicants) {
+                    const total = data.applicants.length;
+                    document.getElementById('totalAppsNum').textContent = total;
+                    document.getElementById('newAppsNum').textContent = total;
+                    
+                    const html = data.applicants.map(a => `
+                        <div class="applicant-card">
+                            <h4>${a.first_name} ${a.last_name}</h4>
+                            <p>📧 ${a.email}</p>
+                            <p>📱 ${a.phone_number}</p>
+                            <p>💼 ${a.job_position}</p>
+                            <span class="status-badge">${a.status}</span>
+                        </div>
+                    `).join('');
+                    
+                    document.getElementById('appsList').innerHTML = html || '<p style="color: #999;">No applications</p>';
+                }
+            } catch (e) {
+                console.error('Error loading applications', e);
+            }
+        }
+
+        // Load on page start
+        loadApplications();
+    </script>
+</body>
+</html>
